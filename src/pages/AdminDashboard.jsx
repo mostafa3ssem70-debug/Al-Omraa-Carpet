@@ -17,6 +17,28 @@ const emptyProductForm = {
     images: [],
 };
 
+const compressProductImage = async (file) => {
+    const bitmap = await createImageBitmap(file);
+    const maxDimension = 1400;
+    const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+
+    let blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.76));
+    for (let quality = 0.66; blob && blob.size > 150 * 1024 && quality >= 0.42; quality -= 0.08) {
+        blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+    }
+    if (!blob) throw new Error('تعذر تجهيز إحدى الصور');
+    const filename = `${file.name.replace(/\.[^.]+$/, '')}.jpg`;
+    return new File([blob], filename, { type: 'image/jpeg', lastModified: file.lastModified });
+};
+
 export function AdminDashboard() {
     const { settings, products, token, saveToken, refreshAll } = useStore();
 
@@ -245,9 +267,8 @@ export function AdminDashboard() {
             if (editingId) formData.append('existingImages', JSON.stringify(productForm.existingImages));
 
             if (productForm.images && productForm.images.length > 0) {
-                Array.from(productForm.images).forEach((file) => {
-                    formData.append('images', file);
-                });
+                const compressedImages = await Promise.all(Array.from(productForm.images, compressProductImage));
+                compressedImages.forEach((file) => formData.append('images', file));
             }
 
             if (editingId) {
@@ -262,7 +283,12 @@ export function AdminDashboard() {
             setEditingId(null);
             await refreshAll();
         } catch (err) {
-            notify(err.response?.data?.message || 'حدث خطأ أثناء حفظ المنتج', 'error');
+            const isPayloadTooLarge = err.response?.status === 413;
+            notify(err.response?.data?.message || (isPayloadTooLarge
+                ? 'حجم الصور بعد الضغط ما زال كبيرًا على الخادم. جرّب رفع عدد أقل في المرة الواحدة.'
+                : err.message === 'تعذر تجهيز إحدى الصور'
+                    ? err.message
+                    : 'حدث خطأ أثناء حفظ المنتج'), 'error');
         } finally {
             setSubmittingProduct(false);
         }
