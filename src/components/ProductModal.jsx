@@ -17,6 +17,25 @@ export function ProductModal({ product, onClose }) {
     const [isImageViewerOpen, setIsImageViewerOpen] = useState(false);
     const [imageZoom, setImageZoom] = useState(1);
 
+    const openImageViewer = () => {
+        setImageZoom(1);
+        window.history.pushState({ productImageViewer: true }, '');
+        setIsImageViewerOpen(true);
+    };
+    const closeImageViewer = () => {
+        setIsImageViewerOpen(false);
+        if (window.history.state?.productImageViewer) window.history.back();
+    };
+
+    useEffect(() => {
+        const handlePopState = () => {
+            if (window.history.state?.productImageViewer) return;
+            setIsImageViewerOpen(false);
+        };
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+    }, []);
+
     useEffect(() => {
         if (!isImageViewerOpen) return undefined;
 
@@ -130,8 +149,7 @@ export function ProductModal({ product, onClose }) {
                                 <button
                                     type="button"
                                     onClick={() => {
-                                        setImageZoom(1);
-                                        setIsImageViewerOpen(true);
+                                        openImageViewer();
                                     }}
                                     aria-label="عرض الصورة بملء الشاشة مع إمكانية التكبير"
                                     className="group relative block h-full w-full cursor-zoom-in"
@@ -385,12 +403,12 @@ export function ProductModal({ product, onClose }) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        onClick={() => setIsImageViewerOpen(false)}
+                        onClick={closeImageViewer}
                         className="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden bg-black/95 p-4"
                     >
                         <button
                             type="button"
-                            onClick={() => setIsImageViewerOpen(false)}
+                            onClick={closeImageViewer}
                             aria-label="إغلاق عرض الصورة"
                             className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
                         >

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { fadeUpVariant } from '../animations/motionPresets';
 import { useStore } from '../context/StoreContext';
@@ -14,6 +14,26 @@ export function HomePage() {
     const [selectedCategory, setSelectedCategory] = useState('الكل');
     const [activeProduct, setActiveProduct] = useState(null);
 
+    const openProduct = useCallback((product) => {
+        if (!product) return;
+        window.history.pushState({ productModal: true }, '');
+        setActiveProduct(product);
+    }, []);
+
+    const closeProduct = useCallback(() => {
+        setActiveProduct(null);
+        if (window.history.state?.productModal) window.history.back();
+    }, []);
+
+    useEffect(() => {
+        const handlePopState = () => {
+            if (window.history.state?.productModal) return;
+            setActiveProduct(null);
+        };
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+    }, []);
+
     const filteredProducts = useMemo(() => {
         const catalogProducts = products.filter((product) => !product.isSpecialOffer);
         if (selectedCategory === 'الكل') return catalogProducts;
@@ -25,7 +45,7 @@ export function HomePage() {
             <HeroSection />
 
             <ScrollReveal>
-                <SpecialOffersSection products={products} onSelectProduct={setActiveProduct} />
+                <SpecialOffersSection products={products} onSelectProduct={openProduct} />
             </ScrollReveal>
 
             <ScrollReveal>
@@ -76,7 +96,7 @@ export function HomePage() {
                             <ProductCard
                                 key={product._id}
                                 product={product}
-                                onOpenModal={setActiveProduct}
+                                onOpenModal={openProduct}
                                 revealOrder={index % 3}
                             />
                         ))}
@@ -88,7 +108,7 @@ export function HomePage() {
             <ProductModal
                 key={activeProduct?._id || 'closed'}
                 product={activeProduct}
-                onClose={() => setActiveProduct(null)}
+                onClose={closeProduct}
             />
         </div>
     );
