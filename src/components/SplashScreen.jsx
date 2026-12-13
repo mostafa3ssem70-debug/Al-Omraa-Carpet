@@ -52,7 +52,7 @@ export function SplashScreen({ onComplete }) {
                     transition={{ duration: 0.5, delay: 0.25 }}
                     className="text-xs font-bold tracking-[0.3em] text-amber-700 dark:text-amber-300"
                 >
-                    AL OMARAA GROUP
+                    AL OMARAA CARPET
                 </motion.p>
                 <motion.h1
                     initial={{ opacity: 0, y: 16 }}
