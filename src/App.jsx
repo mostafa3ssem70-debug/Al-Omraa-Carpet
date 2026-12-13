@@ -12,8 +12,19 @@ import { ScrollReveal } from './components/ScrollReveal';
 
 export default function App() {
     const [currentView, setCurrentView] = useState('home');
+    const navigateTo = useCallback((view) => {
+        if (view === currentView) return;
+        window.history.pushState({ ...(window.history.state || {}), appView: view }, '');
+        setCurrentView(view);
+    }, [currentView]);
     const [showSplash, setShowSplash] = useState(true);
     const finishSplash = useCallback(() => setShowSplash(false), []);
+
+    useEffect(() => {
+        const handlePopState = (event) => setCurrentView(event.state?.appView || 'home');
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+    }, []);
     const [isDarkMode, setIsDarkMode] = useState(() => {
         try {
             return localStorage.getItem('alomaraa-theme') === 'dark';
@@ -39,7 +50,7 @@ export default function App() {
                     {showSplash && <SplashScreen onComplete={finishSplash} />}
                 </AnimatePresence>
                 <div className="min-h-screen flex flex-col bg-stone-50 text-slate-900 transition-colors duration-300">
-                    <Navbar currentView={currentView} setCurrentView={setCurrentView} isDarkMode={isDarkMode} onToggleTheme={() => setIsDarkMode((dark) => !dark)} />
+                    <Navbar currentView={currentView} setCurrentView={navigateTo} isDarkMode={isDarkMode} onToggleTheme={() => setIsDarkMode((dark) => !dark)} />
 
                     <main className="flex-1">
                         {currentView === 'home' ? <HomePage /> : <AdminDashboard />}
