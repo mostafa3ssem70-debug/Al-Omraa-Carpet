@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+    --primary-color: #a8792f;
+    --secondary-color: #243044;
+    --page-bg: #f7f5f0;
+    --surface-bg: #ffffff;
+    --surface-muted: #f1eee7;
+    --text-main: #202b39;
+    --text-muted: #5f6b78;
+    --border-color: #dedbd3;
+}
+
+:root.dark {
+    color-scheme: dark;
+    --primary-color: #d5b16b;
+    --secondary-color: #292720;
+    --page-bg: #101010;
+    --surface-bg: #1b1b1b;
+    --surface-muted: #242424;
+    --text-main: #f5f2eb;
+    --text-muted: #c2bdb3;
+    --border-color: #3b3935;
+}
+
+body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--page-bg);
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text-main);
+    transition: background-color 250ms ease, color 250ms ease;
+}
+
+
+/* Keep existing Tailwind-based sections legible in dark mode. */
+
+.dark .bg-white,
+.dark .bg-white\/80,
+.dark .bg-white\/85,
+.dark .bg-white\/90,
+.dark .bg-white\/95 {
+    background-color: var(--surface-bg);
+}
+
+
+/* Keep the original navigation color in light mode and match the dark palette. */
+
+.dark .navbar-original-surface {
+    background-color: rgba(20, 20, 20, 0.94);
+    border-color: #3b3935;
+}
+
+.site-footer {
+    background-color: #f1eee7;
+    color: #202b39;
+    border-top: 1px solid #dedbd3;
+}
+
+.mobile-navigation-panel {
+    background-color: #ffffff;
+}
+
+.dark .mobile-navigation-panel {
+    background-color: #1b1b1b;
+}
+
+.dark .site-footer {
+    background-color: #080808;
+    color: #f5f2eb;
+    border-color: #303030;
+}
+
+.dark .bg-stone-50,
+.dark .bg-stone-100,
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+    background-color: var(--surface-muted);
+}
+
+.dark .bg-stone-200,
+.dark .bg-gray-200 {
+    background-color: #30302e;
+}
+
+.dark .text-brandSecondary {
+    color: var(--text-main);
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-stone-900,
+.dark .text-stone-800,
+.dark .text-stone-700 {
+    color: var(--text-main);
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-stone-600,
+.dark .text-stone-500 {
+    color: var(--text-muted);
+}
+
+.dark .border-stone-100,
+.dark .border-stone-200,
+.dark .border-stone-300,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+    border-color: var(--border-color);
+}
+
+.dark .border-stone-200\/80,
+.dark .border-stone-100 {
+    border-color: var(--border-color);
+}
+
+/* Keep the admin product table readable when a row is hovered in dark mode. */
+.dark .admin-products-table {
+    color: var(--text-main);
+}
+
+.dark .admin-products-table thead tr {
+    color: #c9c2b5;
+    border-color: #403d36;
+}
+
+.dark .admin-products-table tbody tr {
+    border-color: #34322d;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.dark .admin-products-table tbody tr:hover {
+    background-color: #2a2823;
+    box-shadow: inset -3px 0 0 #d5b16b;
+}
+
+.dark .admin-products-table tbody td {
+    color: #f1eee7;
+    border-color: #34322d;
+}
+
+.dark .admin-products-table .admin-product-edit {
+    background-color: #40351e;
+    color: #f0ca78;
+}
+
+.dark .admin-products-table .admin-product-edit:hover {
+    background-color: #554522;
+}
+
+.dark .admin-products-table .admin-product-delete {
+    background-color: #442727;
+    color: #ffb3ad;
+}
+
+.dark .admin-products-table .admin-product-delete:hover {
+    background-color: #5a302e;
+}
+
+.dark .admin-file-input::file-selector-button {
+    border: 1px solid #655532;
+    border-radius: 0.7rem;
+    background-color: #40351e;
+    color: #f0d58e;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.dark .admin-file-input:hover::file-selector-button {
+    border-color: #8a7138;
+    background-color: #554522;
+}
+
+.dark .admin-file-input:focus-visible::file-selector-button {
+    outline: 2px solid #d5b16b;
+    outline-offset: 2px;
+}
+
+.dark .bg-geometric-luxury {
+    background-color: var(--page-bg);
+    background-image: radial-gradient(rgba(212, 175, 103, 0.14) 1px, transparent 1px), radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.hero-scroll-background {
+    background-attachment: fixed;
+    background-position: center;
+}
+
+.hero-scroll-background:not(.bg-geometric-luxury) {
+    background-image: radial-gradient(rgba(180, 138, 62, 0.08) 1px, transparent 1px), linear-gradient(#f1eee7, #f1eee7);
+    background-size: 30px 30px, cover;
+}
+
+.dark .hero-scroll-background:not(.bg-geometric-luxury) {
+    background-image: radial-gradient(rgba(212, 175, 103, 0.1) 1px, transparent 1px), linear-gradient(#101010, #101010);
+}
+
+.dark .text-amber-700,
+.dark .hover\:text-amber-700:hover {
+    color: #e7c477;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+    color: var(--text-main);
+    background-color: var(--surface-bg);
+    border-color: var(--border-color);
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #aab7c6;
+}
+
+.mobile-navigation-panel.bg-white {
+    background-color: #ffffff;
+}
+
+html.dark .mobile-navigation-panel.bg-white {
+    background-color: #1b1b1b;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media (max-width: 640px) {
+    .max-w-7xl {
+        max-width: 100%;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* زخرفة هندسية فاخرة خفيفة لنمط geometric-luxury */
+
+.bg-geometric-luxury {
+    background-image: radial-gradient(rgba(180, 138, 62, 0.14) 1px, transparent 1px), radial-gradient(rgba(30, 41, 59, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+}
